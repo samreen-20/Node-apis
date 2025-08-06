@@ -9,7 +9,8 @@ const server = http.createServer((req, res) => {
   if (req.url === "/users" && req.method === "GET") {
     return res.end(JSON.stringify(userslist));
   }
-
+else if(req.url==="/login" &&req.method==="POST"){
+ 
   let login = '';
   req.on('data', chunk => {
     login += chunk;
@@ -17,18 +18,16 @@ const server = http.createServer((req, res) => {
 
   req.on('end', () => {
     const loginuser = JSON.parse(login);
-    const user = userslist.find(e => e.username === loginuser.username);
-
-    if (!user) {
-      return res.end(JSON.stringify("User not found"));
-    }
-
-    if (user.password === loginuser.password) {
+    const userslist=users.get();
+    const user = userslist.find(e => e.username == loginuser.username);
+    if (user&&user.password == loginuser.password) {
       res.end(JSON.stringify("Login successful"));
     } else {
       res.end(JSON.stringify("Invalid credentials"));
     }
+  
   });
+}
 });
 
 const port = 4300;
